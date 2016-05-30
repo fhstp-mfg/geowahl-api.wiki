@@ -63,4 +63,4 @@ The following route(s) return a **HTML** view.
 
 `/:electionId/:stateId/:districtId/bar-chart`
 
-**NOTE** `:districtId` may be `alle` or an id. `alle` returns a visualization for all districts.
+**NOTE** `:districtId` may be `alle` or an id. `alle` returns visualization for all districts.
