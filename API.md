@@ -3,7 +3,7 @@ The following routes return **JSON** data.
 
 ### Elections
 
-`/getElections`
+`/elections`
 ```js
 [
   {
@@ -16,7 +16,7 @@ The following routes return **JSON** data.
 
 ### States
 
-`/:electionId/getStates`
+`/:electionId/states`
 ```js
 [
   {
@@ -29,7 +29,7 @@ The following routes return **JSON** data.
 
 ### Districts
 
-`/:electionId/:stateId/getDistricts`
+`/:electionId/:stateId/districts`
 ```js
 [
   {
