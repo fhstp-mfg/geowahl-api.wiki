@@ -1,5 +1,3 @@
-# API
-
 ## Data
 The following routes return a **JSON** format.
 
