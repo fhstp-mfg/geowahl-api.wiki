@@ -16,7 +16,7 @@ The following routes return **JSON** data.
 
 ### States
 
-`/:electionId/states`
+`/{electionId}/states`
 ```js
 [
   {
@@ -30,7 +30,7 @@ The following routes return **JSON** data.
 
 ### Districts
 
-`/:electionId/:stateSlug/districts`
+`/{electionId}/{stateSlug}/districts`
 ```js
 [
   {
@@ -43,9 +43,9 @@ The following routes return **JSON** data.
 
 ### District
 
-`/:electionId/:stateSlug/:districtId`
+`/{electionId}/{stateSlug}/{districtId}`
 
-**NOTE** `:districtId` may be `alle` or an id. `alle` returns data for all districts.
+**NOTE** The districtId parameter may be _an id_ or `all`, which returns a visualization for **all** districts.
 ```js
 [
   {
@@ -62,6 +62,6 @@ The following route(s) return a **HTML** view.
 
 ### Bar Chart
 
-`/:electionId/:stateId/:districtId/bar-chart`
+`/{electionId}/{stateId}/{districtId}/bar-chart`
 
-**NOTE** `:districtId` may be `alle` or an id. `alle` returns visualization for all districts.
+**NOTE** The districtId parameter may be _an id_ or `all`, which returns a visualization for **all** districts.
