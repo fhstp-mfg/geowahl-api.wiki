@@ -1,15 +1,59 @@
 ## Data
-The following routes return a **JSON** format.
+The following routes return **JSON** data.
 
-`/getElection/`
+**Elections**
+`/getElections`
+```js
+[
+  {
+    "id": 1,
+    "name": "Gemeinderatswahlen"
+  },
+  ...
+]
 
-`/{electionId}/getStates`
+```
 
-`/{electionId}/{stateId}/getDistricts`
+**States**
+`/:electionId/getStates`
+```js
+[
+  {
+    "id": 1,
+    "name": "Wien"
+  },
+  ...
+]
 
-`/{electionId}/{stateId}/{districtId}`
+```
+
+**Districts**
+`/:electionId/:stateId/getDistricts`
+```js
+[
+  {
+    "id": 1,
+    "name": "1. Bezirk"
+  },
+  ...
+]
+```
+
+**District**
+`/:electionId/:stateId/:districtId`
+```js
+[
+  {
+    "BZ": "{DISTRICT}",
+    "{PARTY_NAME}": {VOTE_COUNT},
+    ...
+  },
+  ...
+]
+```
 
 ## Views
 The following route(s) return a **HTML** view.
 
-`/{electionId}/{stateId}/{districtId}/viz`
+**Bar Chart**
+`/:electionId/:stateId/:districtId/bar-chart`
