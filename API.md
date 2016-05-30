@@ -21,6 +21,7 @@ The following routes return **JSON** data.
 [
   {
     "id": 1,
+    "slug": "wien",
     "name": "Wien"
   },
   ...
@@ -29,7 +30,7 @@ The following routes return **JSON** data.
 
 ### Districts
 
-`/:electionId/:stateId/districts`
+`/:electionId/:stateSlug/districts`
 ```js
 [
   {
@@ -42,14 +43,14 @@ The following routes return **JSON** data.
 
 ### District
 
-`/:electionId/:stateId/:districtId`
+`/:electionId/:stateSlug/:districtId`
 
 **NOTE** `:districtId` may be `alle` or an id. `alle` returns data for all districts.
 ```js
 [
   {
-    "BZ": "{DISTRICT:String}",
-    "{PARTY_NAME:String}": {VOTE_COUNT:Integer},
+    "BZ": "{DISTRICT_NAME}",
+    "{PARTY_NAME}": {VOTE_COUNT},
     ...
   },
   ...
