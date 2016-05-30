@@ -44,8 +44,8 @@ The following routes return **JSON** data.
 ```js
 [
   {
-    "BZ": "{DISTRICT}",
-    "{PARTY_NAME}": {VOTE_COUNT},
+    "BZ": "{DISTRICT:String}",
+    "{PARTY_NAME:String}": {VOTE_COUNT:Integer},
     ...
   },
   ...
