@@ -45,7 +45,7 @@ The following routes return **JSON** data.
 
 `/{electionId}/{stateSlug}/{districtId}`
 
-**NOTE** The districtId parameter may be _an id_ or `all`, which returns a visualization for **all** districts.
+**NOTE** The districtId parameter may be _an id_ or `all`, which returns a visualization for _all_ districts.
 ```js
 [
   {
@@ -64,4 +64,4 @@ The following route(s) return a **HTML** view.
 
 `/{electionId}/{stateId}/{districtId}/bar-chart`
 
-**NOTE** The districtId parameter may be _an id_ or `all`, which returns a visualization for **all** districts.
+**NOTE** The districtId parameter may be _an id_ or `all`, which returns a visualization for _all_ districts.
