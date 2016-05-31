@@ -3,6 +3,8 @@ The following routes return **JSON** data.
 
 ### Elections
 
+**NOTE** Returns all available elections for a list view.
+
 `/elections`
 ```js
 [
