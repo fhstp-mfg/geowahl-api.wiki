@@ -8,6 +8,7 @@ The following routes return **JSON** data.
 [
   {
     "id": 1,
+    "slug": "gemeinderatswahlen"
     "name": "Gemeinderatswahlen"
   },
   ...
@@ -16,7 +17,7 @@ The following routes return **JSON** data.
 
 ### States
 
-`/{electionId}/states`
+`/{electionSlug}/states`
 ```js
 [
   {
@@ -30,7 +31,7 @@ The following routes return **JSON** data.
 
 ### Districts
 
-`/{electionId}/{stateSlug}/districts`
+`/{electionSlug}/{stateSlug}/districts`
 ```js
 [
   {
@@ -43,15 +44,20 @@ The following routes return **JSON** data.
 
 ### District
 
-`/{electionId}/{stateSlug}/{districtId}`
+`/{electionSlug}/{stateSlug}/{districtId}`
 
 **NOTE** The districtId parameter may be _an id_ or `all`, which returns a visualization for _all_ districts.
 ```js
 [
   {
-    "BZ": "{DISTRICT_NAME}",
-    "{PARTY_NAME}": {VOTE_COUNT},
-    ...
+    "name": "{DISTRICT_NAME}",
+    "results": [
+      {
+        "name": "{PARTY_NAME}",
+        "votes": {VOTE_COUNT}
+      },
+      ...
+    ]
   },
   ...
 ]
@@ -60,8 +66,8 @@ The following routes return **JSON** data.
 ## Views
 The following route(s) return a **HTML** view.
 
-### Bar Chart
+### Donut Chart
 
-`/{electionId}/{stateId}/{districtId}/bar-chart`
+`/{electionSlug}/{stateSlug}/{districtId}/donut-chart`
 
 **NOTE** The districtId parameter may be _an id_ or `all`, which returns a visualization for _all_ districts.
