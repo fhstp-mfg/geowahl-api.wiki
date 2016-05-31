@@ -54,7 +54,15 @@ The following routes return **JSON** data.
     "results": [
       {
         "name": "{PARTY_NAME}",
-        "votes": {VOTE_COUNT}
+        "votes": {VOTE_COUNT}, 
+        "percent": "{PERCENTAGE}", 
+        "rgba": {
+          "r": {RED},
+          "g": {GREEN},
+          "b": {BLUE},
+          "a": {ALPHA}
+        },
+        "hex": "{HEX_CODE}"
       },
       ...
     ]
