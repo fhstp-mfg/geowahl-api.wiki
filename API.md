@@ -17,15 +17,14 @@ Returns all available elections for a list view.
     
     "parties" : [
       {
-        "name": "{PARTY_NAME}",
-        "rgba": { 
-          "r": {RED_VALUE}, 
-          "g": {GREEN_VALUE}, 
-          "b": {BLUE_VALUE}, 
-          "a": {ALPHA_VALUE} 
-        },
-        "hex": "#{HEX_VALUE}"
-      },
+        "name": "Hofer",
+        "rgba": { "r": 14, "g": 66, "b": 142, "a": 1 },
+        "hex": "#0E428E"
+      }, {
+        "name": "VdB",
+        "rgba": { "r": 120, "g": 175, "b": 53, "a": 1 },
+        "hex": "#78AF35"
+      }
       ...
   },
   ...
