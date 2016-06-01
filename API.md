@@ -3,15 +3,17 @@ The following routes return **JSON** data.
 
 ### Elections
 
-**NOTE** Returns all available elections for a list view.
+Returns all available elections for a list view.
 
 `/elections`
+
+**Format:**
 ```js
 [
   {
     "id": 1,
-    "slug": "gemeinderatswahlen"
-    "name": "Gemeinderatswahlen",
+    "slug": "bpw16a"
+    "name": "BPW16 1. Wahlgang",
     
     "parties" : [
       {
@@ -50,8 +52,14 @@ The following routes return **JSON** data.
 ```js
 [
   {
+    "id": "all",
+    "slug": "all"
+    "name": "Alle Bundesländer"
+  },
+  {
     "id": 1,
-    "name": "1. Bezirk"
+    "slug": "w"
+    "name": "Wien"
   },
   ...
 ]
