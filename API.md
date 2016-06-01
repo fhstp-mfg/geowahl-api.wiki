@@ -14,7 +14,7 @@ Returns all available elections for a list view.
     "id": 1,
     "slug": "bpw16a"
     "name": "BPW16 1. Wahlgang",
-    
+
     "parties" : [
       {
         "name": "Hofer",
@@ -24,9 +24,10 @@ Returns all available elections for a list view.
         "name": "VdB",
         "rgba": { "r": 120, "g": 175, "b": 53, "a": 1 },
         "hex": "#78AF35"
-      }
+      }, 
       ...
-  },
+    ]
+  }, 
   ...
 ]
 ```
