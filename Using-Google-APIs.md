@@ -30,6 +30,6 @@ In the sidebar under "API Manager", select **Google APIs**, the search and selec
 
 ## Usage
 
-1. In the sidebar under "API Manager", select **Credentials**, then select your key from the **API keys** section.
+1. In the sidebar under "API Manager", select **Credentials**, then copy your key from the **API keys** section.
 
-2. Change `$apiKey` in `/app/includes/app_key.php` to your selected API key.
+2. Change the environment variable `API_KEY` in your `.env` file to your selected API key.
