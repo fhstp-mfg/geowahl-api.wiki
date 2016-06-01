@@ -13,7 +13,7 @@ The following routes return **JSON** data.
     "slug": "gemeinderatswahlen"
     "name": "Gemeinderatswahlen",
     
-    parties" : [
+    "parties" : [
       {
         "name": "{PARTY_NAME}",
         "rgba": { 
