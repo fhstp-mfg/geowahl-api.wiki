@@ -7,7 +7,7 @@ Returns all available elections for a list view.
 
 `/elections`
 
-**Format:**
+**Results format example:**
 ```js
 [
   {
@@ -35,20 +35,8 @@ Returns all available elections for a list view.
 ### States
 
 `/{electionSlug}/states`
-```js
-[
-  {
-    "id": 1,
-    "slug": "wien",
-    "name": "Wien"
-  },
-  ...
-]
-```
 
-### Districts
-
-`/{electionSlug}/{stateSlug}/districts`
+**Results format example:**
 ```js
 [
   {
@@ -58,8 +46,30 @@ Returns all available elections for a list view.
   },
   {
     "id": 1,
-    "slug": "w"
+    "slug": "w",
     "name": "Wien"
+  },
+  ...
+]
+```
+
+### Districts
+
+`/{electionSlug}/{stateSlug}/districts`
+
+**Results format example:**
+```js
+[
+  {
+    "name": "Innere Stadt",
+    "results": [
+      { "name": "Griss", "votes": 1629 },
+      { "name": "Hofer", "votes": 1012 },
+      { "name": "Hundstorfer", "votes": 400 },
+      { "name": "Khol", "votes": 595 },
+      { "name": "Lugner", "votes": 95 },
+      { "name": "VdB", "votes": 2065 }
+    ]
   },
   ...
 ]
