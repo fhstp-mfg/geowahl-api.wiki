@@ -2,10 +2,9 @@
 The following routes return **JSON** data.
 
 ### Elections
-
-Returns all available elections for a list view.
-
 `/elections`
+
+Returns all available elections, plus the associated parties (and the corresponding colors), which can also be retrieved by the webservice call `/{electionSlug}/parties`. 
 
 **Results format example:**
 ```js
