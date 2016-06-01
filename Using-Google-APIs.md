@@ -1,4 +1,4 @@
-# Setup
+### Setup
 
 In order to use Google APIs, you have to add your own **Server API key**.
 
@@ -20,7 +20,7 @@ In order to use Google APIs, you have to add your own **Server API key**.
 
 **NOTE** It may take up to 5 minutes for settings to take effect.
 
-## Activate APIs
+### Activate APIs
 
 The following Google APIs have to be activated:
   - Google Maps Geocoding API
@@ -28,7 +28,7 @@ The following Google APIs have to be activated:
 
 In the sidebar under "API Manager", select **Google APIs**, the search and select the afore mentioned APIs and press the **Enable** button.
 
-## Usage
+### Usage
 
 1. In the sidebar under "API Manager", select **Credentials**, then copy your key from the **API keys** section.
 
