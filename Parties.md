@@ -21,7 +21,7 @@
 
 `rgba(234, 61, 136, 1)`
 
-### TEAM STRONACH
+### TEAM STRONACH, FRANK
 `#F8E323`
 
 `rgba(248, 227, 35, 1)`
