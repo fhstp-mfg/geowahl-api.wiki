@@ -61,7 +61,7 @@ The following routes return **JSON** data.
 
 `/{electionSlug}/{stateSlug}/{districtId}`
 
-**NOTE** The districtId parameter may be _an id_ or `all`, which returns a visualization for _all_ districts.
+**NOTE** The districtId parameter may be _an id_ or `all`, which returns data for _all_ districts.
 ```js
 [
   {
