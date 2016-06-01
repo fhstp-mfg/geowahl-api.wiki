@@ -11,7 +11,20 @@ The following routes return **JSON** data.
   {
     "id": 1,
     "slug": "gemeinderatswahlen"
-    "name": "Gemeinderatswahlen"
+    "name": "Gemeinderatswahlen",
+    
+    parties" : [
+      {
+        "name": "{PARTY_NAME}",
+        "rgba": { 
+          "r": {RED_VALUE}, 
+          "g": {GREEN_VALUE}, 
+          "b": {BLUE_VALUE}, 
+          "a": {ALPHA_VALUE} 
+        },
+        "hex": "#{HEX_VALUE}"
+      },
+      ...
   },
   ...
 ]
@@ -57,14 +70,7 @@ The following routes return **JSON** data.
       {
         "name": "{PARTY_NAME}",
         "votes": {VOTE_COUNT}, 
-        "percent": "{PERCENTAGE}", 
-        "rgba": {
-          "r": {RED},
-          "g": {GREEN},
-          "b": {BLUE},
-          "a": {ALPHA}
-        },
-        "hex": "{HEX_CODE}"
+        "percent": "{PERCENTAGE}"
       },
       ...
     ]
