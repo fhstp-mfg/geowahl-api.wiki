@@ -150,4 +150,4 @@ The following route(s) return a **HTML** view.
 
 `/{electionSlug}/{stateSlug}/{districtId}/donut-chart`
 
-**NOTE** The districtId parameter may be _an id_ or `all`, which returns a visualization for _all_ districts.
+**NOTE** The districtId parameter may be **an id** or `all`, which returns a visualization for **all districts**.
