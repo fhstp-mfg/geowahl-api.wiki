@@ -4,7 +4,7 @@ The following routes return **JSON** data.
 ### Elections
 `/elections`
 
-Returns all available elections, plus the associated parties (and the corresponding colors), which can also be retrieved by the parties web service [`/{electionSlug}/parties`](https://github.com/fhstp-mfg/geowahl-web/wiki/API/_edit#parties). 
+Returns all available elections, plus the associated parties and their corresponding colors, which can also be retrieved by the parties web service call [`/{electionSlug}/parties`](https://github.com/fhstp-mfg/geowahl-web/wiki/API/_edit#parties).
 
 **Results format example:** `/elections`
 ```js
