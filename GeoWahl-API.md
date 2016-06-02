@@ -4,7 +4,7 @@ The following routes return **JSON** data.
 ### Elections (all)
 `/elections`
 
-Returns all available elections, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#results) web services.
+Returns all available elections, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#results) web services.
 
 **Results format example:** `/elections`
 ```js
@@ -25,7 +25,7 @@ Returns all available elections, plus the associated data from the [states](http
 ### Election (single)
 `/{electionSlug}`
 
-Returns an available election for the corresponding `electionSlug`, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#results) web services.
+Returns an available election for the corresponding `electionSlug`, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#results) web services.
 
 **Results format example:**
 ```js
