@@ -88,9 +88,9 @@ Returns all parties for an election. Each party contains [their corresponding co
 
 Returns all results for the provided `stateSlug`. 
 
-**NOTE** If `stateSlug` is set to `results`, then the results for **all states** are returned.
+**NOTE** If `stateSlug` is set to `results`, then the **total results** for **all states** are returned.
 
-**Results format example:** `/bpw16b/results`
+**Results format example:** `/bpw16b/results` or `/bpw16b/w`
 ```js
 [
   {
