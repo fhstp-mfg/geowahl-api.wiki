@@ -127,20 +127,7 @@ Returns all districts and the corresponding results for the provided `stateSlug`
   "districts": [
     {
       "name": "Innere Stadt",
-      "results": [
-        { 
-          "name": "Hofer", 
-          "votes": {PARTY_VOTES},
-          "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
-          "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
-        },
-        { 
-          "name": "VdB", 
-          "votes": {PARTY_VOTES},
-          "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
-          "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
-        }
-      ]
+      "results": [ ... ]
     },
     ...
   ]
@@ -175,7 +162,30 @@ Returns all districts and the corresponding results for the provided `stateSlug`
 }
 ```
 
-### District (single) by State and Geolocation
+### District by Geolocation for Election (single)
+`/{electionSlug}/{latitude},{longitude}`
+
+Searches for a district by `latitude` and `longitude` for an election, defined by `electionSlug` and returns the corresponding district results, the district's parent state results and the state's parent election results – **All-In-One**
+
+**Results format example:** `/bpw16b/48.014223,16.5558545`
+```js
+{
+  "district": {
+    "name": "Götzendorf an der Leitha",    
+    "results": [ ... ]
+  },
+  "state": {
+    "name": "Niederösterreich",
+    "results": [ ... ]
+  },
+  "election": {
+    "name": "BPW16 2. Wahlgang",
+    "results": [ ... ]
+  }
+}
+```
+
+### District by Geolocation within State (single) 
 `/{electionSlug}/{stateSlug}/{latitude},{longitude}`
 
 Searches for a district by `latitude` and `longitude` within a state, defined by `stateSlug` and returns the corresponding results.
@@ -184,34 +194,17 @@ Searches for a district by `latitude` and `longitude` within a state, defined by
 
 **!!! WARNING** `stateSlug` as `results` **RETURNING EMPTY ARRAY !!!**
 
-**Results format example:** `/bpw16b/noe/48.014223,16.555854`
+**Results format example:** `/bpw16b/noe/48.014223,16.5558545`
 ```js
 {
   "name": "Götzendorf an der Leitha",
-  "results": [
-    { 
-      "name": "Hofer", 
-      "votes": {PARTY_VOTES},
-      "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
-      "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
-    },
-    { 
-      "name": "VdB", 
-      "votes": {PARTY_VOTES} ,
-      "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
-      "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
-    }
-  ]
+  "results": [ ... ]
 }
 ```
 
-(TODO: bpw16b/48.014223,16.5558545)
-
-## Views
-The following route(s) return a **HTML** view.
+# Visualizations
+The following routes return **HTML** views using [D3](https://github.com/d3/d3) for visualizations.
 
 ### Donut Chart
 
-`/{electionSlug}/{stateSlug}/{districtId}/donut-chart`
-
-**NOTE** The districtId parameter may be **an id** or `all`, which returns a visualization for **all districts**.
+`/{electionSlug}/visualization`
