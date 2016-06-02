@@ -47,12 +47,12 @@ Returns an available election for the corresponding `electionSlug`, plus the ass
 
 Returns all states for an election.
 
-**Results format example:**
+**Results format example:** `/bpw16b/states`
 ```js
 {
   "states": [
     {
-      "id": "all",
+      "id": 0,
       "slug": "results"
       "name": "Alle Bundesländer"
     },
