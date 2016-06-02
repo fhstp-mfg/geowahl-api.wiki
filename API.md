@@ -22,30 +22,10 @@ Returns all available elections, plus the associated data from the [states](http
 ]
 ```
 
-### Parties
-`/{electionSlug}/parties`
-
-Returns all parties for an election; each party contains [their corresponding colors](https://github.com/fhstp-mfg/geowahl-web/wiki/Parties#colors).
-
-**Results format example:** `/bpw16b/parties`
-```js
-[
-  {
-    "name": "Hofer",
-    "rgba": { "r": 14, "g": 66, "b": 142, "a": 1 },
-    "hex": "#0E428E"
-  },
-  {
-    "name": "VdB",
-    "rgba": { "r": 120, "g": 175, "b": 53, "a": 1 },
-    "hex": "#78AF35"
-  }
-]
-```
-
 ### States
-
 `/{electionSlug}/states`
+
+Returns all states for an election.
 
 **Results format example:**
 ```js
@@ -61,6 +41,27 @@ Returns all parties for an election; each party contains [their corresponding co
     "name": "Wien"
   },
   ...
+]
+```
+
+### Parties
+`/{electionSlug}/parties`
+
+Returns all parties for an election. Each party contains [their corresponding colors](https://github.com/fhstp-mfg/geowahl-web/wiki/Parties#colors).
+
+**Results format example:** `/bpw16b/parties`
+```js
+[
+  {
+    "name": "Hofer",
+    "rgba": { "r": 14, "g": 66, "b": 142, "a": 1 },
+    "hex": "#0E428E"
+  },
+  {
+    "name": "VdB",
+    "rgba": { "r": 120, "g": 175, "b": 53, "a": 1 },
+    "hex": "#78AF35"
+  }
 ]
 ```
 
