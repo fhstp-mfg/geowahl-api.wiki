@@ -1,7 +1,7 @@
 ## Data
 The following routes return **JSON** data.
 
-### Elections (all)
+### All Elections
 `/elections`
 
 Returns all available elections, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#results) web services.
