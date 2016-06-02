@@ -132,7 +132,7 @@ Searches for a district by `latitude` and `longitude` within a state, defined by
 
 **NOTE** If `stateSlug` is set to `results`, then the district is searched for in all available states.
 
-**Results format example:** bpw16b/noe/48.014223,16.555854
+**Results format example:** `/bpw16b/noe/48.014223,16.555854`
 ```js
 {
   name: "Götzendorf an der Leitha",
