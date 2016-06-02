@@ -88,7 +88,7 @@ Returns all parties for an election. Each party contains [their corresponding co
 
 Returns all results for the provided `stateSlug`. 
 
-**NOTE** If `stateSlug` is set to `results`, then the **total results** for **all states** are returned.
+**NOTE** If `stateSlug` is set to `results`, then the **total results** of **all states** are returned.
 
 **Results format example:** `/bpw16b/results` or `/bpw16b/w`
 ```js
@@ -108,18 +108,20 @@ Returns all results for the provided `stateSlug`.
 
 `/{electionSlug}/{stateSlug}/districts`
 
-**Results format example:**
+**NOTE** If `stateSlug` is set to `results`, then the **total results** of **all states** are returned.
+
+**Results format example:** `/bpw16b/w`
 ```js
 [
   {
     "name": "Innere Stadt",
     "results": [
-      { "name": "Griss", "votes": 1629 },
-      { "name": "Hofer", "votes": 1012 },
-      { "name": "Hundstorfer", "votes": 400 },
-      { "name": "Khol", "votes": 595 },
-      { "name": "Lugner", "votes": 95 },
-      { "name": "VdB", "votes": 2065 }
+      { "name": "Griss", "votes": {PARTY_RESULTS} },
+      { "name": "Hofer", "votes": {PARTY_RESULTS} },
+      { "name": "Hundstorfer", "votes": {PARTY_RESULTS} },
+      { "name": "Khol", "votes": {PARTY_RESULTS} },
+      { "name": "Lugner", "votes": {PARTY_RESULTS} },
+      { "name": "VdB", "votes": {PARTY_RESULTS} }
     ]
   },
   ...
@@ -127,26 +129,7 @@ Returns all results for the provided `stateSlug`.
 ```
 
 ### District
-
-`/{electionSlug}/{stateSlug}/{districtId}`
-
-**NOTE** The districtId parameter may be _an id_ or `all`, which returns data for _all_ districts.
-```js
-[
-  {
-    "name": "{DISTRICT_NAME}",
-    "results": [
-      {
-        "name": "{PARTY_NAME}",
-        "votes": {VOTE_COUNT}, 
-        "percent": "{PERCENTAGE}"
-      },
-      ...
-    ]
-  },
-  ...
-]
-```
+...
 
 ## Views
 The following route(s) return a **HTML** view.
