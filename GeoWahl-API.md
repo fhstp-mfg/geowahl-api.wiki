@@ -1,4 +1,4 @@
-## Data
+# JSON Data
 The following routes return **JSON** data.
 
 ### All Elections
@@ -45,7 +45,7 @@ Returns an available election for the corresponding `electionSlug`, plus the ass
 ### States
 `/{electionSlug}/states`
 
-Returns all states for an election.
+Returns all available states for an election.
 
 **Results format example:** `/bpw16b/states`
 ```js
@@ -89,12 +89,12 @@ Returns all parties for an election. Each party contains [their corresponding co
 }
 ```
 
-### Results
+## Results
 `/{electionSlug}/{stateSlug}`
 
 Returns the total results for the provided `stateSlug`. 
 
-**NOTE** If `stateSlug` is set to `results`, then the **total results** of **all states** are returned.
+**NOTE** If `stateSlug` is set to `results`, then the **total results** of **all available states** are returned.
 
 **Results format example:** `/bpw16b/results` or `/bpw16b/w`
 ```js
@@ -121,8 +121,6 @@ Returns the total results for the provided `stateSlug`.
 
 Returns all districts and the corresponding results for the provided `stateSlug`.
 
-**NOTE** If `stateSlug` is set to `results`, then the **total results** of **all states** are returned.
-
 **Results format example:** `/bpw16a/w`
 ```js
 {
@@ -140,7 +138,7 @@ Returns all districts and the corresponding results for the provided `stateSlug`
           "name": "VdB", 
           "votes": {PARTY_VOTES},
           "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
-         "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+          "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
         }
       ]
     },
@@ -148,6 +146,8 @@ Returns all districts and the corresponding results for the provided `stateSlug`
   ]
 }
 ```
+
+**NOTE** If `stateSlug` is set to `results`, then the **total results** of **all available states** are returned.
 
 **Results format example:** `/bpw16b/results`
 ```js
@@ -158,15 +158,15 @@ Returns all districts and the corresponding results for the provided `stateSlug`
       "results": [
         {
           "name": "Hofer",
-          "votes": {PARTY_VOTES},
-          "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
-          "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+          "votes": {PARTY_TOTAL_VOTES},
+          "percent": {PARTY_TOTAL_PERCENT_FLOAT_2_DECIMALS},
+          "exact": {PARTY_TOTAL_PERCENT_FLOAT_ALL_DECIMALS}
         },
         {
           "name": "VdB",
-          "votes": {PARTY_VOTES},
-          "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
-          "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+          "votes": {PARTY_TOTAL_VOTES},
+          "percent": {PARTY_TOTAL_PERCENT_FLOAT_2_DECIMALS},
+          "exact": {PARTY_TOTAL_PERCENT_FLOAT_ALL_DECIMALS}
         }
       ]
     },
@@ -175,20 +175,32 @@ Returns all districts and the corresponding results for the provided `stateSlug`
 }
 ```
 
-### District by Geolocation (single)
+### District (single) by State and Geolocation
 `/{electionSlug}/{stateSlug}/{latitude},{longitude}`
 
 Searches for a district by `latitude` and `longitude` within a state, defined by `stateSlug` and returns the corresponding results.
 
-**NOTE** If `stateSlug` is set to `results`, then the district is searched for in all available states.
+**NOTE** If `stateSlug` is set to `results`, then the district is searched for in **all available states**.
+
+**!!! WARNING** `stateSlug` as `results` **RETURNING EMPTY ARRAY !!!**
 
 **Results format example:** `/bpw16b/noe/48.014223,16.555854`
 ```js
 {
-  name: "Götzendorf an der Leitha",
-  results: [
-    { name: "Hofer", votes: {PARTY_VOTES} },
-    { name: "VdB", votes: {PARTY_VOTES} }
+  "name": "Götzendorf an der Leitha",
+  "results": [
+    { 
+      "name": "Hofer", 
+      "votes": {PARTY_VOTES},
+      "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
+      "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+    },
+    { 
+      "name": "VdB", 
+      "votes": {PARTY_VOTES} ,
+      "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
+      "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+    }
   ]
 }
 ```
