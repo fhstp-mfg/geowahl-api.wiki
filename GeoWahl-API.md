@@ -6,7 +6,7 @@ The following routes return **JSON** data.
 
 Returns all available elections, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#results) web services.
 
-**Results format example:** `/elections`
+**JSON format example:** `/elections`
 ```js
 {
   "elections": [
@@ -29,7 +29,7 @@ Returns all available elections, plus the associated data from the [states](http
 
 Returns an available election for the provided `electionSlug`, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#results) web services.
 
-**Results format example:**
+**JSON format example:**
 ```js
 {
   "id": 1,
@@ -47,7 +47,7 @@ Returns an available election for the provided `electionSlug`, plus the associat
 
 Returns all available states for an election.
 
-**Results format example:** `/bpw16b/states`
+**JSON format example:** `/bpw16b/states`
 ```js
 {
   "states": [
@@ -71,7 +71,7 @@ Returns all available states for an election.
 
 Returns all parties for an election. Each party contains [corresponding colors](https://github.com/fhstp-mfg/geowahl-web/wiki/Parties-Color).
 
-**Results format example:** `/bpw16b/parties`
+**JSON format example:** `/bpw16b/parties`
 ```js
 {
   "parties": [
@@ -89,28 +89,30 @@ Returns all parties for an election. Each party contains [corresponding colors](
 }
 ```
 
-## Results
+### Results
 `/{electionSlug}/{stateSlug}`
 
 Returns the total results for the provided `stateSlug`. 
 
 **NOTE** If `stateSlug` is set to `results`, then the **total results** of **all available states** are returned.
 
-**Results format example:** `/bpw16b/results` or `/bpw16b/w`
+**NOTE** Results arrays always contain the _PARTY_NAME_, _PARTY_VOTES_ (type integer), _PARTY_PERCENT_ROUNDED_ (type float w/ 2 decimals), _PARTY_PERCENT_EXACT_ (type float all decimals).
+
+**JSON format example:** `/bpw16b/results` or `/bpw16b/w`
 ```js
 {
   "results": [
     {
       "name": "Hofer",
-      "votes": {PARTY_VOTES_INT},
-      "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
-      "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+      "votes": {PARTY_VOTES},
+      "percent": {PARTY_PERCENT_ROUNDED},
+      "exact": {PARTY_PERCENT_EXACT}
     },
     {
       "name": "VdB",
-      "votes": {PARTY_RESULTS},
-      "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
-      "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+      "votes": {PARTY_VOTES},
+      "percent": {PARTY_PERCENT_ROUNDED},
+      "exact": {PARTY_PERCENT_EXACT}
     }
   ]
 }
@@ -146,14 +148,14 @@ Returns all districts and the corresponding results for the provided `stateSlug`
         {
           "name": "Hofer",
           "votes": {PARTY_TOTAL_VOTES},
-          "percent": {PARTY_TOTAL_PERCENT_FLOAT_2_DECIMALS},
-          "exact": {PARTY_TOTAL_PERCENT_FLOAT_ALL_DECIMALS}
+          "percent": {PARTY_TOTAL_PERCENT_ROUNDED},
+          "exact": {PARTY_TOTAL_PERCENT_EXACT}
         },
         {
           "name": "VdB",
           "votes": {PARTY_TOTAL_VOTES},
-          "percent": {PARTY_TOTAL_PERCENT_FLOAT_2_DECIMALS},
-          "exact": {PARTY_TOTAL_PERCENT_FLOAT_ALL_DECIMALS}
+          "percent": {PARTY_TOTAL_PERCENT_ROUNDED},
+          "exact": {PARTY_TOTAL_PERCENT_EXACT}
         }
       ]
     },
@@ -192,7 +194,7 @@ Searches for a district by `latitude` and `longitude` within a state, defined by
 
 **NOTE** If `stateSlug` is set to `results`, then the district is searched for in **all available states**.
 
-**!!! WARNING** `stateSlug` as `results` **RETURNING EMPTY ARRAY !!!**
+**!!! WARNING** If `stateSlug` is set to `results` **RETURNS EMPTY ARRAY !!!**
 
 **Results format example:** `/bpw16b/noe/48.014223,16.5558545`
 ```js
