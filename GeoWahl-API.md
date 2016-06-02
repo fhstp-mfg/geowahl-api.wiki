@@ -86,7 +86,7 @@ Returns all parties for an election. Each party contains [their corresponding co
 ### Results
 `/{electionSlug}/{stateSlug}`
 
-Returns all results for the provided `stateSlug`. 
+Returns the total results for the provided `stateSlug`. 
 
 **NOTE** If `stateSlug` is set to `results`, then the **total results** of **all states** are returned.
 
@@ -105,8 +105,9 @@ Returns all results for the provided `stateSlug`.
 ```
 
 ### Districts
-
 `/{electionSlug}/{stateSlug}/districts`
+
+Returns all districts and the corresponding results for the provided `stateSlug`.
 
 **NOTE** If `stateSlug` is set to `results`, then the **total results** of **all states** are returned.
 
@@ -124,8 +125,23 @@ Returns all results for the provided `stateSlug`.
 ]
 ```
 
-### District
-...
+### District Geolocation 
+`/{electionSlug}/{stateSlug}/{latitude},{longitude}`
+
+Searches for a district by `latitude` and {longitude} within a state, defined by `stateSlug` and returns the corresponding results.
+
+**NOTE** If `stateSlug` is set to `results`, then the district is searched for in all available states.
+
+**Results format example:** bpw16b/noe/48.014223,16.555854
+```js
+{
+  name: "Götzendorf an der Leitha",
+  results: [
+    { name: "Hofer", votes: {PARTY_VOTES} },
+    { name: "VdB", votes: {PARTY_VOTES} }
+  ]
+}
+```
 
 ## Views
 The following route(s) return a **HTML** view.
