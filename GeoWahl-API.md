@@ -27,7 +27,7 @@ Returns all available elections, plus the associated data from the [states](http
 ### Election (single)
 `/{electionSlug}`
 
-Returns an available election for the corresponding `electionSlug`, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#results) web services.
+Returns an available election for the provided `electionSlug`, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/GeoWahl-API/#results) web services.
 
 **Results format example:**
 ```js
@@ -69,7 +69,7 @@ Returns all available states for an election.
 ### Parties
 `/{electionSlug}/parties`
 
-Returns all parties for an election. Each party contains [their corresponding colors](https://github.com/fhstp-mfg/geowahl-web/wiki/Parties-Color).
+Returns all parties for an election. Each party contains [corresponding colors](https://github.com/fhstp-mfg/geowahl-web/wiki/Parties-Color).
 
 **Results format example:** `/bpw16b/parties`
 ```js
@@ -119,7 +119,7 @@ Returns the total results for the provided `stateSlug`.
 ### Districts
 `/{electionSlug}/{stateSlug}/districts`
 
-Returns all districts and the corresponding results for the provided `stateSlug`.
+Returns all districts and the corresponding results for the provided `stateSlug`. (The results array format stays the same.)
 
 **Results format example:** `/bpw16a/w`
 ```js
@@ -134,7 +134,7 @@ Returns all districts and the corresponding results for the provided `stateSlug`
 }
 ```
 
-**NOTE** If `stateSlug` is set to `results`, then the **total results** of **all available states** are returned.
+**NOTE** If `stateSlug` is set to `results` (see example below), then the **total results** of **each available state** are returned. In this case the property `districts` actually contains an array of `states` and the total results for each corresponding state.
 
 **Results format example:** `/bpw16b/results`
 ```js
@@ -165,7 +165,7 @@ Returns all districts and the corresponding results for the provided `stateSlug`
 ### District by Geolocation for Election (single)
 `/{electionSlug}/{latitude},{longitude}`
 
-Searches for a district by `latitude` and `longitude` for an election, defined by `electionSlug` and returns the corresponding district results, the district's parent state results and the state's parent election results – **All-In-One**
+Searches for a district by `latitude` and `longitude` for an election, defined by `electionSlug` and returns the corresponding district results, the district's parent state results and the state's parent election results – **All-In-One**. (The results arrays format stays the same.)
 
 **Results format example:** `/bpw16b/48.014223,16.5558545`
 ```js
@@ -188,7 +188,7 @@ Searches for a district by `latitude` and `longitude` for an election, defined b
 ### District by Geolocation within State (single) 
 `/{electionSlug}/{stateSlug}/{latitude},{longitude}`
 
-Searches for a district by `latitude` and `longitude` within a state, defined by `stateSlug` and returns the corresponding results.
+Searches for a district by `latitude` and `longitude` within a state, defined by `stateSlug` and returns the corresponding results. (The results array format stays the same.)
 
 **NOTE** If `stateSlug` is set to `results`, then the district is searched for in **all available states**.
 
