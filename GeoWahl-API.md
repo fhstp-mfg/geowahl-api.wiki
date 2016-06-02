@@ -97,10 +97,10 @@ Returns the total results for the provided `stateSlug`.
 **NOTE** If `stateSlug` is set to `results`, then the **total results** of **all available states** are returned.
 
 **NOTE** Results arrays always contain:
-- _PARTY_NAME_ (string)
-- _PARTY_VOTES_ (integer)
-- _PARTY_PERCENT_ROUNDED_ (float w/ 2 decimals)
-- _PARTY_PERCENT_EXACT_ (float w/ all decimals)
+- PARTY_NAME (String)
+- PARTY_VOTES (Integer)
+- PARTY_PERCENT_ROUNDED (Float w/ 2 decimals)
+- PARTY_PERCENT_EXACT (Float w/ all decimals)
 
 **JSON format example:** `/bpw16b/results` or `/bpw16b/w`
 ```js
@@ -214,3 +214,5 @@ The following routes return **HTML** views using [D3](https://github.com/d3/d3) 
 ### Donut Chart
 `/{electionSlug}/donut-chart`
 ![Donut Chart Visualization Example](https://github.com/fhstp-mfg/geowahl/blob/design/GitHub%20Wiki/donut-chart-example-01.png)
+
+_that's all folks_
