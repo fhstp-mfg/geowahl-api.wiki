@@ -96,7 +96,11 @@ Returns the total results for the provided `stateSlug`.
 
 **NOTE** If `stateSlug` is set to `results`, then the **total results** of **all available states** are returned.
 
-**NOTE** Results arrays always contain the _PARTY_NAME_, _PARTY_VOTES_ (type integer), _PARTY_PERCENT_ROUNDED_ (type float w/ 2 decimals), _PARTY_PERCENT_EXACT_ (type float w/ all decimals).
+**NOTE** Results arrays always contain:
+- _PARTY_NAME_ (string)
+- _PARTY_VOTES_ (integer)
+- _PARTY_PERCENT_ROUNDED_ (float w/ 2 decimals)
+- _PARTY_PERCENT_EXACT_ (float w/ all decimals)
 
 **JSON format example:** `/bpw16b/results` or `/bpw16b/w`
 ```js
