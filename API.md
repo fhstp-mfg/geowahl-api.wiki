@@ -14,9 +14,9 @@ Returns all available elections, plus the associated data from the [states](http
     "slug": "bpw16a"
     "name": "BPW16 1. Wahlgang",
 
-    "states": [ ... ], // can also be retrieved by the states web service: /{electionSlug}/states
-    "parties": [ ... ], // can also be retrieved by the parties web service: /{electionSlug}/parties
-    "results": [ ... ] // can also be retrieved by the total results web service: /{electionSlug}/results
+    "states": [ ... ], // also retrieved by the states web service: /{electionSlug}/states
+    "parties": [ ... ], // also retrieved by the parties web service: /{electionSlug}/parties
+    "results": [ ... ] // also retrieved by the total results web service: /{electionSlug}/results
   }, 
   ...
 ]
@@ -34,9 +34,9 @@ Returns an available election for the corresponding `electionSlug`, plus the ass
   "slug": "bpw16a"
   "name": "BPW16 1. Wahlgang",
 
-  "states": [ ... ], // can also be retrieved by the states web service: /{electionSlug}/states
-  "parties": [ ... ], // can also be retrieved by the parties web service: /{electionSlug}/parties
-  "results": [ ... ] // can also be retrieved by the total results web service: /{electionSlug}/results
+  "states": [ ... ], // also retrieved by the states web service: /{electionSlug}/states
+  "parties": [ ... ], // also retrieved by the parties web service: /{electionSlug}/parties
+  "results": [ ... ] // also retrieved by the total results web service: /{electionSlug}/results
 }
 ```
 
