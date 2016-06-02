@@ -110,17 +110,13 @@ Returns all results for the provided `stateSlug`.
 
 **NOTE** If `stateSlug` is set to `results`, then the **total results** of **all states** are returned.
 
-**Results format example:** `/bpw16b/w`
+**Results format example:** `/bpw16a/w`
 ```js
 [
   {
     "name": "Innere Stadt",
     "results": [
-      { "name": "Griss", "votes": {PARTY_RESULTS} },
       { "name": "Hofer", "votes": {PARTY_RESULTS} },
-      { "name": "Hundstorfer", "votes": {PARTY_RESULTS} },
-      { "name": "Khol", "votes": {PARTY_RESULTS} },
-      { "name": "Lugner", "votes": {PARTY_RESULTS} },
       { "name": "VdB", "votes": {PARTY_RESULTS} }
     ]
   },
