@@ -6,7 +6,7 @@ The following routes return **JSON** data.
 
 Returns all available elections, plus the associated parties (and the corresponding colors), which can also be retrieved by the webservice call `/{electionSlug}/parties`. 
 
-**Results format example:**
+**Results format example:** `/elections`
 ```js
 [
   {
@@ -28,6 +28,27 @@ Returns all available elections, plus the associated parties (and the correspond
     ]
   }, 
   ...
+]
+```
+
+### Parties
+`/{electionSlug}/parties`
+
+Returns all parties for an election; each party contains [their corresponding colors](https://github.com/fhstp-mfg/geowahl-web/wiki/Parties#colors).
+
+**Results format example:** `/bpw16b/parties`
+```js
+[
+  {
+    "name": "Hofer",
+    "rgba": { "r": 14, "g": 66, "b": 142, "a": 1 },
+    "hex": "#0E428E"
+  },
+  {
+    "name": "VdB",
+    "rgba": { "r": 120, "g": 175, "b": 53, "a": 1 },
+    "hex": "#78AF35"
+  }
 ]
 ```
 
