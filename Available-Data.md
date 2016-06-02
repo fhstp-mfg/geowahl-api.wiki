@@ -2,7 +2,7 @@
 
 ## Bundespräsidentenwahlen 2016
 
-The results for all the federal states + communities from both the ballots are available. 
+The results for all the federal states + communities from both ballots are available. 
 
 ## Nationalratswahlen 2013
 
