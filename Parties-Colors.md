@@ -1,4 +1,4 @@
-![](https://github.com/fhstp-mfg/geowahl/blob/design/Exports/colors_party.png)
+![](https://github.com/fhstp-mfg/geowahl/blob/design/GitHub%20Wiki/parties-colors.png)
 
 ### GRÜNE, VDB:
 `#78AF35`
