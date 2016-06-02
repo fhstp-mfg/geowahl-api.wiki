@@ -127,7 +127,7 @@ Returns the total results for the provided `stateSlug`.
 
 Returns all districts and the corresponding results for the provided `stateSlug`. (The results array format stays the same.)
 
-**Results format example:** `/bpw16a/w`
+**JSON format example:** `/bpw16a/w`
 ```js
 {
   "districts": [
@@ -142,7 +142,7 @@ Returns all districts and the corresponding results for the provided `stateSlug`
 
 **NOTE** If `stateSlug` is set to `results` (see example below), then the **total results** of **each available state** are returned. In this case the property `districts` actually contains an array of `states` and the total results for each corresponding state.
 
-**Results format example:** `/bpw16b/results`
+**JSON format example:** `/bpw16b/results`
 ```js
 {
   "districts": [
@@ -173,7 +173,7 @@ Returns all districts and the corresponding results for the provided `stateSlug`
 
 Searches for a district by `latitude` and `longitude` for an election, defined by `electionSlug` and returns the corresponding district results, the district's parent state results and the state's parent election results – **All-In-One**. (The results arrays format stays the same.)
 
-**Results format example:** `/bpw16b/48.014223,16.5558545`
+**JSON format example:** `/bpw16b/48.014223,16.5558545`
 ```js
 {
   "district": {
@@ -200,7 +200,7 @@ Searches for a district by `latitude` and `longitude` within a state, defined by
 
 **!!! WARNING** If `stateSlug` is set to `results` **RETURNS EMPTY ARRAY !!!**
 
-**Results format example:** `/bpw16b/noe/48.014223,16.5558545`
+**JSON format example:** `/bpw16b/noe/48.014223,16.5558545`
 ```js
 {
   "name": "Götzendorf an der Leitha",
@@ -209,8 +209,8 @@ Searches for a district by `latitude` and `longitude` within a state, defined by
 ```
 
 # Visualizations
-The following routes return **HTML** views using [D3](https://github.com/d3/d3) for visualizations.
+The following routes return **HTML** views using [D3](https://github.com/d3/d3) for visualization.
 
 ### Donut Chart
-
-`/{electionSlug}/visualization`
+`/{electionSlug}/donut-chart`
+![Donut Chart Visualization Example](https://github.com/fhstp-mfg/geowahl/blob/design/GitHub%20Wiki/donut-chart-example-01.png)
