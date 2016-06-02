@@ -8,18 +8,20 @@ Returns all available elections, plus the associated data from the [states](http
 
 **Results format example:** `/elections`
 ```js
-[
-  {
-    "id": 1,
-    "slug": "bpw16a"
-    "name": "BPW16 1. Wahlgang",
+{
+  "elections": [
+    {
+      "id": 1,
+      "slug": "bpw16a"
+      "name": "BPW16 1. Wahlgang",
 
-    "states": [ ... ], // also retrieved by: /{electionSlug}/states
-    "parties": [ ... ], // also retrieved by: /{electionSlug}/parties
-    "results": [ ... ] // also retrieved by: /{electionSlug}/results
-  }, 
-  ...
-]
+      "states": [ ... ], // also retrieved by: /{electionSlug}/states
+      "parties": [ ... ], // also retrieved by: /{electionSlug}/parties
+      "results": [ ... ] // also retrieved by: /{electionSlug}/results
+    }, 
+    ...
+  ]
+}
 ```
 
 ### Election (single)
@@ -47,19 +49,21 @@ Returns all states for an election.
 
 **Results format example:**
 ```js
-[
-  {
-    "id": "all",
-    "slug": "results"
-    "name": "Alle Bundesländer"
-  },
-  {
-    "id": 1,
-    "slug": "w",
-    "name": "Wien"
-  },
-  ...
-]
+{
+  "states": [
+    {
+      "id": "all",
+      "slug": "results"
+      "name": "Alle Bundesländer"
+    },
+    {
+      "id": 1,
+      "slug": "w",
+      "name": "Wien"
+    },
+    ...
+  ]
+}
 ```
 
 ### Parties
@@ -69,18 +73,20 @@ Returns all parties for an election. Each party contains [their corresponding co
 
 **Results format example:** `/bpw16b/parties`
 ```js
-[
-  {
-    "name": "Hofer",
-    "rgba": { "r": 14, "g": 66, "b": 142, "a": 1 },
-    "hex": "#0E428E"
-  },
-  {
-    "name": "VdB",
-    "rgba": { "r": 120, "g": 175, "b": 53, "a": 1 },
-    "hex": "#78AF35"
-  }
-]
+{
+  "parties": [
+    {
+      "name": "Hofer",
+      "rgba": { "r": 14, "g": 66, "b": 142, "a": 1 },
+      "hex": "#0E428E"
+    },
+    {
+      "name": "VdB",
+      "rgba": { "r": 120, "g": 175, "b": 53, "a": 1 },
+      "hex": "#78AF35"
+    }
+  ]
+}
 ```
 
 ### Results
@@ -92,16 +98,22 @@ Returns the total results for the provided `stateSlug`.
 
 **Results format example:** `/bpw16b/results` or `/bpw16b/w`
 ```js
-[
-  {
-    "name": "Hofer",
-    "votes": {PARTY_RESULTS}
-  },
-  {
-    "name": "VdB",
-    "votes": {PARTY_RESULTS}
-  }
-]
+{
+  "results": [
+    {
+      "name": "Hofer",
+      "votes": {PARTY_VOTES_INT},
+      "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
+      "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+    },
+    {
+      "name": "VdB",
+      "votes": {PARTY_RESULTS},
+      "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
+      "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+    }
+  ]
+}
 ```
 
 ### Districts
@@ -113,16 +125,54 @@ Returns all districts and the corresponding results for the provided `stateSlug`
 
 **Results format example:** `/bpw16a/w`
 ```js
-[
-  {
-    "name": "Innere Stadt",
-    "results": [
-      { "name": "Hofer", "votes": {PARTY_RESULTS} },
-      { "name": "VdB", "votes": {PARTY_RESULTS} }
-    ]
-  },
-  ...
-]
+{
+  "districts": [
+    {
+      "name": "Innere Stadt",
+      "results": [
+        { 
+          "name": "Hofer", 
+          "votes": {PARTY_VOTES},
+          "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
+          "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+        },
+        { 
+          "name": "VdB", 
+          "votes": {PARTY_VOTES},
+          "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
+         "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+        }
+      ]
+    },
+    ...
+  ]
+}
+```
+
+**Results format example:** `/bpw16b/results`
+```js
+{
+  "districts": [
+    {
+      "name": "Wien",
+      "results": [
+        {
+          "name": "Hofer",
+          "votes": {PARTY_VOTES},
+          "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
+          "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+        },
+        {
+          "name": "VdB",
+          "votes": {PARTY_VOTES},
+          "percent": {PARTY_PERCENT_FLOAT_2_DECIMALS},
+          "exact": {PARTY_PERCENT_FLOAT_ALL_DECIMALS}
+        }
+      ]
+    },
+    ...
+  ]
+}
 ```
 
 ### District by Geolocation (single)
