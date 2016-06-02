@@ -1,10 +1,10 @@
 ## Data
 The following routes return **JSON** data.
 
-### Elections
+### All Elections
 `/elections`
 
-Returns all available elections, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#parties) and [total results](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#election) web services.
+Returns all available elections, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#results) web services.
 
 **Results format example:** `/elections`
 ```js
@@ -16,10 +16,28 @@ Returns all available elections, plus the associated data from the [states](http
 
     "states": [ ... ], // can also be retrieved by the states web service: /{electionSlug}/states
     "parties": [ ... ], // can also be retrieved by the parties web service: /{electionSlug}/parties
-    "results": [ ... ] // can also be retrieved by the total results web service: /{electionSlug}
+    "results": [ ... ] // can also be retrieved by the total results web service: /{electionSlug}/results
   }, 
   ...
 ]
+```
+
+### Single Election
+`/{electionSlug}`
+
+Returns an available election for the corresponding `electionSlug`, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#results) web services.
+
+**Results format example:**
+```js
+{
+  "id": 1,
+  "slug": "bpw16a"
+  "name": "BPW16 1. Wahlgang",
+
+  "states": [ ... ], // can also be retrieved by the states web service: /{electionSlug}/states
+  "parties": [ ... ], // can also be retrieved by the parties web service: /{electionSlug}/parties
+  "results": [ ... ] // can also be retrieved by the total results web service: /{electionSlug}/results
+}
 ```
 
 ### States
