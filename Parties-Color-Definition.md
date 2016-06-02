@@ -1,4 +1,4 @@
-![](https://github.com/fhstp-mfg/geowahl/blob/design/GitHub%20Wiki/parties-colors.png)
+![Parties Color Definition](https://github.com/fhstp-mfg/geowahl/blob/design/GitHub%20Wiki/parties-colors.png)
 
 ### GRÜNE, VDB:
 `#78AF35`
