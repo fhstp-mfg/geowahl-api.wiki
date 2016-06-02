@@ -65,7 +65,7 @@ Returns all states for an election.
 ### Parties
 `/{electionSlug}/parties`
 
-Returns all parties for an election. Each party contains [their corresponding colors](https://github.com/fhstp-mfg/geowahl-web/wiki/Parties#colors).
+Returns all parties for an election. Each party contains [their corresponding colors](https://github.com/fhstp-mfg/geowahl-web/wiki/Parties-Color).
 
 **Results format example:** `/bpw16b/parties`
 ```js
