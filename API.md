@@ -1,7 +1,7 @@
 ## Data
 The following routes return **JSON** data.
 
-### All Elections
+### Elections (all)
 `/elections`
 
 Returns all available elections, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#results) web services.
@@ -22,7 +22,7 @@ Returns all available elections, plus the associated data from the [states](http
 ]
 ```
 
-### Single Election
+### Election (single)
 `/{electionSlug}`
 
 Returns an available election for the corresponding `electionSlug`, plus the associated data from the [states](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#states), [parties](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#parties) and [results](https://github.com/fhstp-mfg/geowahl-web/wiki/API/#results) web services.
@@ -50,7 +50,7 @@ Returns all states for an election.
 [
   {
     "id": "all",
-    "slug": "all"
+    "slug": "results"
     "name": "Alle Bundesländer"
   },
   {
@@ -79,6 +79,25 @@ Returns all parties for an election. Each party contains [their corresponding co
     "name": "VdB",
     "rgba": { "r": 120, "g": 175, "b": 53, "a": 1 },
     "hex": "#78AF35"
+  }
+]
+```
+
+### Results
+`/{electionSlug}/{stateSlug}`
+
+Returns all results for the provided `stateSlug`. **NOTE** if `stateSlug` is set to `results`, then the results for **all states** are returned.
+
+**Results format example:** `/bpw16b/results`
+```js
+[
+  {
+    "name": "Hofer",
+    "votes": {PARTY_RESULTS}
+  },
+  {
+    "name": "VdB",
+    "votes": {PARTY_RESULTS}
   }
 ]
 ```
