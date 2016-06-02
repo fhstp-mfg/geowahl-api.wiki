@@ -125,7 +125,7 @@ Returns all districts and the corresponding results for the provided `stateSlug`
 ]
 ```
 
-### District by Geolocation 
+### District by Geolocation (single)
 `/{electionSlug}/{stateSlug}/{latitude},{longitude}`
 
 Searches for a district by `latitude` and {longitude} within a state, defined by `stateSlug` and returns the corresponding results.
