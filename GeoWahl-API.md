@@ -168,10 +168,34 @@ Returns all districts and the corresponding results for the provided `stateSlug`
 }
 ```
 
+### District by Id
+`/{electionSlug}/{stateSlug}/{districtId}`
+
+Returns the result for the provided `districtId`. (The results arrays format stays the same.)
+
+**JSON format example:** `/bpw16a/bgld/2`
+```js
+{
+  district: {
+    id: 2,
+    name: "Rust",
+    results: [ ... ]
+  },
+  state: {
+    name: "Burgenland",
+    results: [ ... ]
+  },
+  election: {
+    name: "BPW16 1. Wahlgang",
+    results: [ ... ]
+  }
+}
+```
+
 ### District by Geolocation for Election (single)
 `/{electionSlug}/{latitude},{longitude}`
 
-Searches for a district by `latitude` and `longitude` for an election, defined by `electionSlug` and returns the corresponding district results, the district's parent state results and the state's parent election results – **All-In-One**. (The results arrays format stays the same.)
+**All-In-One** – Searches for a district by `latitude` and `longitude` for an election, defined by `electionSlug` and returns the corresponding district results, the district's parent state results and the state's parent election results. (The results arrays format stays the same.)
 
 **JSON format example:** `/bpw16b/48.014223,16.5558545`
 ```js
