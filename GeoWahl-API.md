@@ -191,23 +191,6 @@ Searches for a district by `latitude` and `longitude` for an election, defined b
 }
 ```
 
-### District by Geolocation within State (single) 
-`/{electionSlug}/{stateSlug}/{latitude},{longitude}`
-
-Searches for a district by `latitude` and `longitude` within a state, defined by `stateSlug` and returns the corresponding results. (The results array format stays the same.)
-
-**NOTE** If `stateSlug` is set to `results`, then the district is searched for in **all available states**.
-
-**!!! WARNING** If `stateSlug` is set to `results` **RETURNS EMPTY ARRAY !!!**
-
-**JSON format example:** `/bpw16b/noe/48.014223,16.5558545`
-```js
-{
-  "name": "Götzendorf an der Leitha",
-  "results": [ ... ]
-}
-```
-
 # Visualizations
 The following routes return **HTML** views using [D3](https://github.com/d3/d3) for visualization.
 
